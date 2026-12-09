@@ -1,0 +1,38 @@
+[
+  {
+    "player": "2",
+    "type": "defense",
+    "input": "x  |ox |   ", 
+    "expectedOutput": "c3"
+  },
+  {
+    "player": "2",
+    "type": "defense",
+    "input": " x |ox |   ", 
+    "expectedOutput": "c2"
+  },
+  {
+    "player": "2",
+    "type": "defense",
+    "input": "  x|ox |   ", 
+    "expectedOutput": "c1"
+  },
+  {
+    "player": "2",
+    "type": "defense",
+    "input": "   |ox |x  ", 
+    "expectedOutput": "a3"
+  },
+  {
+    "player": "2",
+    "type": "defense",
+    "input": "   |ox | x ", 
+    "expectedOutput": "a2"
+  },
+  {
+    "player": "2",
+    "type": "defense",
+    "input": "   |ox |  x", 
+    "expectedOutput": "a1"
+  }
+]

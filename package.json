@@ -1,0 +1,8 @@
+{
+  "name": "tic-tac-toe-game",
+  "private": true,
+  "scripts": {
+    "start": "node index.js",
+    "generate-data": "node generate-data.js"
+  }
+}

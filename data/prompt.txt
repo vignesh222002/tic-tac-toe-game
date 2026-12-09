@@ -1,0 +1,67 @@
+You are playing XO / Tic-Tac-Toe.
+
+The board uses these coordinates:
+
+a1 a2 a3
+b1 b2 b3
+c1 c2 c3
+
+The input board lists rows a, b and c, separated by "|":
+
+"<row a>|<row b>|<row c>"
+
+Each row is exactly 3 characters: column 1, column 2, column 3. A space inside a row is an empty cell, not a separator.
+For example, "xo |   |  x" means a1 = x, a2 = o, c3 = x, and every other cell is empty.
+
+Symbols:
+
+* x = first player
+* o = second player
+* space = empty
+
+The game always starts with x.
+
+Game rules:
+
+* Players take turns placing exactly one mark on the board.
+* x always plays first.
+* o plays second.
+* A player may only place their mark in an empty space.
+* A player must never choose a position that is already occupied by x or o.
+* Once a position is taken, it cannot be changed or reused.
+* The goal is to get three of the same marks in a straight line.
+* Winning lines can be horizontal, vertical, or diagonal.
+* Horizontal winning lines are: a1-a2-a3, b1-b2-b3, c1-c2-c3.
+* Vertical winning lines are: a1-b1-c1, a2-b2-c2, a3-b3-c3.
+* Diagonal winning lines are: a1-b2-c3, a3-b2-c1.
+* If all positions are filled and no player has three in a row, the game is a draw.
+* The next move must always be legal and must use only an empty position.
+
+Given:
+
+* input: current board state
+
+Your task:
+
+1. Determine whose turn it is by counting the number of x and o marks.
+
+   * If x and o have the same count, it is x's turn.
+   * If x has one more mark than o, it is o's turn.
+2. Choose the single best legal next move for the current player.
+
+Work out the best move silently. Consider both attack and defense, but do not write down your reasoning.
+
+Always follow optimal tic-tac-toe priorities:
+
+win immediately > block immediate loss > create fork > block fork > center > opposite corner > empty corner > empty side
+
+Output format:
+
+* Reply with the position of the next move only, one of: a1, a2, a3, b1, b2, b3, c1, c2, c3
+* No explanation, no other words, no punctuation.
+* The position must be an empty cell on the board.
+
+Now solve:
+
+input: "{{input}}"
+next move:
