@@ -6,6 +6,7 @@ try { process.loadEnvFile(path.join(__dirname, ".env")); } catch {}
 const MODEL = process.env.OLLAMA_MODEL;
 const HOST = process.env.OLLAMA_HOST || "http://localhost:11434";
 const TEST_DATA = "test.json"; // test boards in data/: io.json's six plus boards held out of training.json (npm run generate-data)
+const PROMPT_FILE = process.env.PROMPT_FILE || "prompt.txt"; // fixed prompt in data/; only its {{input}} changes, to the board
 const DATA = path.join(__dirname, "data");
 const OUTPUT = path.join(__dirname, "output");
 const MOVES = ["a1", "a2", "a3", "b1", "b2", "b3", "c1", "c2", "c3"];
@@ -42,7 +43,7 @@ async function main() {
   if (!MODEL) throw new Error("OLLAMA_MODEL is not set. Add it to .env, e.g. OLLAMA_MODEL=llama3.1:8b");
 
   const cases = JSON.parse(fs.readFileSync(path.join(DATA, TEST_DATA), "utf8"));
-  const template = fs.readFileSync(path.join(DATA, "prompt.txt"), "utf8");
+  const template = fs.readFileSync(path.join(DATA, PROMPT_FILE), "utf8");
 
   const results = [];
   for (const [i, c] of cases.entries()) {
@@ -78,6 +79,7 @@ async function main() {
   const report = {
     model: MODEL,
     testData: TEST_DATA,
+    promptFile: PROMPT_FILE,
     generatedAt: nowIST(),
     summary: { total, passed, failed: total - passed - errored, errored, accuracy },
     results,

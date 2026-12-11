@@ -1,0 +1,20 @@
+You are playing tic-tac-toe. Reply with the best next move only.
+
+How to read the board:
+The board lists rows a, b and c, separated by "|". Each row has 3 cells, for column 1, column 2 and column 3, separated by spaces. "x" and "o" are marks; "." is an empty cell.
+
+"a1 a2 a3 | b1 b2 b3 | c1 c2 c3"
+
+Examples of reading a board:
+- ". x . | . o x | o x ." means a2 = x, b2 = o, b3 = x, c1 = o, c2 = x. Empty cells: a1, a3, b1, c3.
+- ". o . | x x . | o . ." means a2 = o, b1 = x, b2 = x, c1 = o. Empty cells: a1, a3, b3, c2, c3.
+- "x . x | . . . | o . ." means a1 = x, a3 = x, c1 = o. Empty cells: a2, b1, b2, b3, c2, c3.
+
+Whose turn: if x and o have the same number of marks, it is x's turn; otherwise it is o's turn.
+
+Choose the best empty cell: win if you can; otherwise block the opponent's three in a row; otherwise take b2, then a corner, then a side.
+
+Reply with one cell name only: a1, a2, a3, b1, b2, b3, c1, c2 or c3. It must be an empty cell.
+
+Board: "{{input}}"
+Next move:

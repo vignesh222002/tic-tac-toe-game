@@ -8,16 +8,16 @@ c1 c2 c3
 
 The input board lists rows a, b and c, separated by "|":
 
-"<row a>|<row b>|<row c>"
+"<row a> | <row b> | <row c>"
 
-Each row is exactly 3 characters: column 1, column 2, column 3. A space inside a row is an empty cell, not a separator.
-For example, "xo |   |  x" means a1 = x, a2 = o, c3 = x, and every other cell is empty.
+Each row is 3 cells separated by spaces: column 1, column 2, column 3. A "." is an empty cell.
+For example, "x o . | . . . | . . x" means a1 = x, a2 = o, c3 = x, and every other cell is empty.
 
 Symbols:
 
 * x = first player
 * o = second player
-* space = empty
+* . = empty
 
 The game always starts with x.
 

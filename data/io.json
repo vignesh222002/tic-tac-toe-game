@@ -2,37 +2,37 @@
   {
     "player": "2",
     "type": "defense",
-    "input": "x  |ox |   ", 
+    "input": "x . . | o x . | . . .",
     "expectedOutput": "c3"
   },
   {
     "player": "2",
     "type": "defense",
-    "input": " x |ox |   ", 
+    "input": ". x . | o x . | . . .",
     "expectedOutput": "c2"
   },
   {
     "player": "2",
     "type": "defense",
-    "input": "  x|ox |   ", 
+    "input": ". . x | o x . | . . .",
     "expectedOutput": "c1"
   },
   {
     "player": "2",
     "type": "defense",
-    "input": "   |ox |x  ", 
+    "input": ". . . | o x . | x . .",
     "expectedOutput": "a3"
   },
   {
     "player": "2",
     "type": "defense",
-    "input": "   |ox | x ", 
+    "input": ". . . | o x . | . x .",
     "expectedOutput": "a2"
   },
   {
     "player": "2",
     "type": "defense",
-    "input": "   |ox |  x", 
+    "input": ". . . | o x . | . . x",
     "expectedOutput": "a1"
   }
 ]

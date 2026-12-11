@@ -21,9 +21,15 @@ const MOVES = ["a1", "a2", "a3", "b1", "b2", "b3", "c1", "c2", "c3"];
 const LINES = [[0, 1, 2], [3, 4, 5], [6, 7, 8], [0, 3, 6], [1, 4, 7], [2, 5, 8], [0, 4, 8], [2, 4, 6]];
 const TIE_ORDER = [4, 0, 2, 6, 8, 1, 3, 5, 7]; // centre, then corners, then sides: picks one move when several are equally good
 
-// A board is a 9-character string, a1…c3, using "x", "o" and " "; on disk it is "row a|row b|row c".
-const toText = (b) => `${b.slice(0, 3)}|${b.slice(3, 6)}|${b.slice(6)}`;
-const fromText = (t) => t.replace(/\|/g, "");
+// A board is a 9-character string, a1…c3, using "x", "o" and " " for an empty cell. On disk it is
+// "row a | row b | row c" with a space between cells and "." for an empty cell, e.g. "x . . | o x . | . . .",
+// so that each cell is a token of its own for the model.
+const toText = (b) => [0, 3, 6].map((i) => [...b.slice(i, i + 3)].map((c) => (c === " " ? "." : c)).join(" ")).join(" | ");
+const fromText = (t) => {
+  const b = t.replace(/[ |]/g, "").replace(/\./g, " ");
+  if (!/^[xo ]{9}$/.test(b)) throw new Error(`not a board: "${t}"`);
+  return b;
+};
 const count = (b, m) => [...b].filter((c) => c === m).length;
 const turn = (b) => (count(b, "x") === count(b, "o") ? "x" : "o");
 const empties = (b) => [...b].flatMap((c, i) => (c === " " ? [i] : []));
